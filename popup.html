@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Recorder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">Screen Recorder</h1>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="recording-info" id="recordingInfo" style="display: none;">
+        <div class="timer">
+          <span class="timer-label">Recording Time:</span>
+          <span class="timer-value" id="timerValue">00:00:00</span>
+        </div>
+        <div class="file-size">
+          <span class="size-label">File Size:</span>
+          <span class="size-value" id="fileSize">0 MB</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="btn-icon">🎬</span>
+          Start Recording
+        </button>
+        
+        <button id="pauseBtn" class="btn btn-secondary" disabled>
+          <span class="btn-icon">⏸️</span>
+          Pause
+        </button>
+        
+        <button id="resumeBtn" class="btn btn-secondary" disabled>
+          <span class="btn-icon">▶️</span>
+          Resume
+        </button>
+        
+        <button id="stopBtn" class="btn btn-danger" disabled>
+          <span class="btn-icon">⏹️</span>
+          Stop & Download
+        </button>
+      </div>
+
+      <div class="settings">
+        <h3>Recording Settings</h3>
+        <div class="setting-group">
+          <label for="videoQuality">Video Quality:</label>
+          <select id="videoQuality">
+            <option value="high">High (1080p)</option>
+            <option value="medium" selected>Medium (720p)</option>
+            <option value="low">Low (480p)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="frameRate">Frame Rate:</label>
+          <select id="frameRate">
+            <option value="60">60 FPS</option>
+            <option value="30" selected>30 FPS</option>
+            <option value="15">15 FPS</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ocr-section">
+        <h3>Text Extraction</h3>
+        <div class="ocr-controls">
+          <button id="uploadVideoBtn" class="btn btn-secondary">
+            <span class="btn-icon">📁</span>
+            Upload Video for OCR
+          </button>
+          <input type="file" id="videoFileInput" accept=".mp4,.webm,.avi,.mov,.mkv" style="display: none;">
+          
+          <div class="ocr-settings" id="ocrSettings" style="display: none;">
+            <div class="setting-group">
+              <label for="frameInterval">Frame Interval:</label>
+              <select id="frameInterval">
+                <option value="15">Every 15 frames (faster)</option>
+                <option value="30" selected>Every 30 frames (balanced)</option>
+                <option value="60">Every 60 frames (slower)</option>
+              </select>
+            </div>
+            <button id="extractTextBtn" class="btn btn-primary">
+              <span class="btn-icon">🔍</span>
+              Extract Text
+            </button>
+          </div>
+        </div>
+
+        <div class="ocr-results" id="ocrResults" style="display: none;">
+          <h4>Extracted Text</h4>
+          <div class="text-preview" id="textPreview"></div>
+          <div class="ocr-actions">
+            <button id="copyTextBtn" class="btn btn-secondary">
+              <span class="btn-icon">📋</span>
+              Copy Text
+            </button>
+            <button id="downloadTextBtn" class="btn btn-secondary">
+              <span class="btn-icon">💾</span>
+              Download Raw
+            </button>
+            <button id="downloadWorkflowBtn" class="btn btn-primary" style="display: none;">
+              <span class="btn-icon">🔄</span>
+              Download Workflow
+            </button>
+            <button id="downloadStructuredBtn" class="btn btn-secondary" style="display: none;">
+              <span class="btn-icon">📊</span>
+              Download JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="error-message" id="errorMessage" style="display: none;"></div>
+      <div class="success-message" id="successMessage" style="display: none;"></div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

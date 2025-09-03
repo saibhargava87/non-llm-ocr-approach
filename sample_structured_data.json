@@ -1,0 +1,81 @@
+{
+  "events": [
+    {
+      "timestamp": "2025-09-03T13:30:00.000000",
+      "raw_text": "Apple iPhone 15 Pro Max 256GB $1299 MRP: $1399 Save 7% off",
+      "confidence": 0.8,
+      "product_name": "Apple iPhone 15 Pro Max",
+      "price": {
+        "value": 1299.0,
+        "currency": "USD",
+        "raw_text": "$1299"
+      },
+      "percentages": [
+        {
+          "value": "7%",
+          "context": "off",
+          "raw_text": "7% off"
+        }
+      ],
+      "event_type": "price_view"
+    },
+    {
+      "timestamp": "2025-09-03T13:30:01.000000",
+      "raw_text": "Add to cart View details Compare",
+      "confidence": 0.8,
+      "product_name": "Apple iPhone 15 Pro Max",
+      "actions": [
+        "add cart",
+        "view details",
+        "compare"
+      ],
+      "event_type": "add_to_cart"
+    },
+    {
+      "timestamp": "2025-09-03T13:30:02.000000",
+      "raw_text": "Brightening Face Serum 30ml $25.99 Special offer 40% off",
+      "confidence": 0.8,
+      "product_name": "Brightening Face Serum",
+      "price": {
+        "value": 25.99,
+        "currency": "USD",
+        "raw_text": "$25.99"
+      },
+      "percentages": [
+        {
+          "value": "40%",
+          "context": "off",
+          "raw_text": "40% off"
+        }
+      ],
+      "actions": [
+        "buy now"
+      ],
+      "event_type": "purchase_intent"
+    }
+  ],
+  "summary": {
+    "total_events": 3,
+    "event_types": {
+      "price_view": 1,
+      "add_to_cart": 1,
+      "purchase_intent": 1
+    },
+    "products_viewed": [
+      "Apple iPhone 15 Pro Max",
+      "Brightening Face Serum"
+    ],
+    "price_range": {
+      "min": 25.99,
+      "max": 1299.0
+    },
+    "actions_performed": [
+      "add cart",
+      "view details",
+      "compare",
+      "buy now"
+    ],
+    "session_duration": "0:00:02",
+    "unique_products": 2
+  }
+}
